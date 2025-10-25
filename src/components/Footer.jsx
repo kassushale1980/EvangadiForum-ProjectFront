@@ -1,28 +1,35 @@
 import { Link } from "react-router-dom";
+import InstagramIcon from '@mui/icons-material/Instagram';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import YouTubeIcon from '@mui/icons-material/YouTube';
+import footerimg from '../Imag/fimg.png';
 
 export default function Footer() {
   return (
-    <footer className="bg-dark text-white py-3 mt-auto">
+    <footer className="bg-dark text-white fixed-bottom">
       <div className="container">
-        <div className="row g-3">
+        <div className="row g-4">
 
           {/* Logo & Social Icons */}
-          <div className="col-md-4">
-            <h2 className="fw-bold fs-4">EVANGADI</h2>
+          <div className="col-md-4 py-1">
+            <div className="fw-bold fs-4">
+              <img
+                src={footerimg}
+                alt="Logo"
+                style={{ width: "50%", height: "auto" }}
+              />
+            </div>
             <div className="d-flex gap-2 mt-1">
-              <a href="#" className="text-white fs-5">📘</a> {/* Facebook */}
-              <a href="#" className="text-white fs-5">📸</a> {/* Instagram */}
-              <a href="#" className="text-white fs-5">▶️</a> {/* YouTube */}
+              <a href="#" className="text-white fs-5"><FacebookIcon /></a>
+              <a href="#" className="text-white fs-5"><InstagramIcon /></a>
+              <a href="#" className="text-white fs-5"><YouTubeIcon /></a>
             </div>
           </div>
 
           {/* Useful Links */}
-          <div className="col-md-4">
+          <div className="col-md-3 py-1 d-none d-md-block">
             <h5 className="fw-semibold mb-1 fs-6">Useful Links</h5>
             <ul className="list-unstyled mb-0">
-              <li>
-                <Link to="/" className="text-white text-decoration-none">How it works</Link>
-              </li>
               <li>
                 <Link to="/terms" className="text-white text-decoration-none">Terms of Service</Link>
               </li>
@@ -32,16 +39,18 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="col-md-4">
+          {/* Contact Info */}
+          <div className="col-md-4 py-1 d-none d-md-block">
             <h5 className="fw-semibold mb-1 fs-6">Contact Info</h5>
             <p className="mb-1">support@evangadi.com</p>
-            <p className="mb-0">+1-202-386-2702</p> 
+            <p className="mb-0">+1-202-386-2702</p>
           </div>
 
         </div>
 
-        <div className="text-center mt-3 small">
-          &copy; {new Date().getFullYear()} EVANGADI. All rights reserved.
+        {/* Copyright */}
+        <div className="text-center mt-1 small">
+          &copy; {new Date().getFullYear()} EVANGADI March 2025 Team3 | All rights reserved.
         </div>
       </div>
     </footer>

@@ -1,7 +1,81 @@
+// import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+// import { createContext, useState, useEffect } from "react";
+// import axios from "./axios/axios";
+// import Header from "./components/Header";
+// import Footer from "./components/Footer";
+// import Home from "./pages/Home";
+// import AskQuestion from "./pages/AskQuestion";
+// import QuestionDetail from "./pages/QuestionDetail";
+// import Login from "./pages/Login";
+// import Register from "./pages/Register";
+// import EditQuestion from "./pages/EditQuestion";
+// import HowitWork from "./pages/HowitWork";
+
+// // Create global context for user
+// export const AppState = createContext();
+
+// function App() {
+//   const [user, setUser] = useState(null); // logged-in user
+//   const location = useLocation();
+
+//   // Check token and fetch user info
+//   useEffect(() => {
+//     const token = localStorage.getItem("auth-token");
+//     if (!token) {
+//       setUser(null);
+//       return;
+//     }
+
+//     axios
+//       .get("/users/check", {
+//         headers: { Authorization: "Bearer " + token },
+//       })
+//       .then((res) => setUser({ username: res.data.username, userid: res.data.userid }))
+//       .catch(() => {
+//         localStorage.removeItem("auth-token");
+//         setUser(null);
+//       });
+//   }, [location.pathname]);
+
+//   // Protect routes
+//   const token = localStorage.getItem("auth-token");
+//   if (
+//     !token &&
+//     location.pathname !== "/login" &&
+//     location.pathname !== "/register" &&
+//     location.pathname !== "/HowitWork"
+//   ) {
+//     return <Navigate to="/login" replace />;
+//   }
+
+//   return (
+//     <AppState.Provider value={{ user, setUser }}>
+//       <div className="d-flex flex-column min-vh-100">
+//         <Header />
+//         <main className="flex-fill container my-4">
+//           <Routes>
+//             <Route path="/" element={<Home />} /> {/* Home page */}
+//             <Route path="/ask-question" element={<AskQuestion />} /> {/* Ask Question page */}
+//             <Route path="/question/:id" element={<QuestionDetail />} /> {/* Question Detail page */}
+//             <Route path="/login" element={<Login />} /> {/* Login page */}
+//             <Route path="/register" element={<Register />} /> {/* Register page */}
+//             <Route path="/edit-question/:id" element={<EditQuestion />} /> {/* Edit Question page */}
+//             <Route path="/HowitWork" element={<HowitWork />} /> {/* How It Works page */}
+//             <Route path="*" element={<Navigate to="/" replace />} /> {/* Fallback redirect */}
+//           </Routes>
+//         </main>
+//         <Footer />
+//       </div>
+//     </AppState.Provider>
+//   );
+// }
+
+// export default App;
+
+
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { createContext, useState, useEffect } from "react";
 import axios from "./axios/axios";
-
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -9,60 +83,57 @@ import AskQuestion from "./pages/AskQuestion";
 import QuestionDetail from "./pages/QuestionDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import EditQuestion from "./pages/EditQuestion";
+import HowitWork from "./pages/HowitWork";
 
-// create global context for user
-export const AppState = createContext(); 
+// Create global context for user
+export const AppState = createContext();
+
 function App() {
-  // track logged-in user
-  const [user, setUser] = useState(null); 
-  // get current route
-  const location = useLocation(); 
+  const [user, setUser] = useState(null); // track logged-in user
+  const location = useLocation(); // get current route
 
-  // check user token from localStorage
+  // Check user token and fetch user data
   useEffect(() => {
     const token = localStorage.getItem("auth-token");
     if (!token) {
-      setUser(null); // no token, no user
+      setUser(null);
       return;
     }
 
-    axios
-      .get("/users/check", {
-        // send token for auth
-        headers: { Authorization: "Bearer " + token }, 
-      })
-      .then((res) =>
-        // set user data
-        setUser({ username: res.data.username, userid: res.data.userid }) 
-      )
+    // Using axios instance which already sends token
+    axios.get("/users/check")
+      .then(res => setUser({ username: res.data.username, userid: res.data.userid }))
       .catch(() => {
-        // remove invalid token
-        localStorage.removeItem("auth-token"); 
+        localStorage.removeItem("auth-token");
         setUser(null);
       });
   }, [location.pathname]);
 
-  // redirect to login if no token and not on /login or /register
+  // Redirect to login if no token and not on public routes
   const token = localStorage.getItem("auth-token");
-  if (!token && location.pathname !== "/login" && location.pathname !== "/register") {
-    return <Navigate to="/login" replace />; // protect routes
+  const publicPaths = ["/login", "/register", "/HowitWork"];
+  if (!token && !publicPaths.includes(location.pathname)) {
+    return <Navigate to="/login" replace />;
   }
 
   return (
     <AppState.Provider value={{ user, setUser }}>
       <div className="d-flex flex-column min-vh-100">
-        <Header /> {/* top navigation */}
+        <Header />
         <main className="flex-fill container my-4">
           <Routes>
-            <Route path="/" element={<Home />} /> // home page
-            <Route path="/ask-question" element={<AskQuestion />} /> // ask question page
-            <Route path="/question/:id" element={<QuestionDetail />} /> // question detail page
-            <Route path="/login" element={<Login />} /> // login page
-            <Route path="/register" element={<Register />} /> // register page
-            <Route path="*" element={<Navigate to="/" replace />} /> // fallback redirect
+            <Route path="/" element={<Home />} />
+            <Route path="/ask-question" element={<AskQuestion />} />
+            <Route path="/question/:id" element={<QuestionDetail />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/edit-question/:id" element={<EditQuestion />} />
+            <Route path="/HowitWork" element={<HowitWork />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
-        <Footer /> {/* footer */}
+        <Footer />
       </div>
     </AppState.Provider>
   );
